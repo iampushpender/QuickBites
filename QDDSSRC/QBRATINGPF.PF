@@ -1,0 +1,9 @@
+                R QBRATINGR
+                  RTRESID       10A         COLHDG('RESTAURANT ID')
+                  RTUSRID       10A         COLHDG('USER NAME')
+                  RTODRID       10A         COLHDG('ORDER ID')
+                  RTRATING       2S 0       COLHDG('RATINGS')
+                  RTREVIEW      50A         COLHDG('REVIEWS')
+                K RTRESID
+                K RTUSRID
+                K RTODRID

@@ -1,0 +1,5 @@
+                R QBOFFR
+                  DSCNTCODE     10A         COLHDG('DISCOUNT CODE')
+                  DSCNTVAL       2S 0       COLHDG('DISCOUNT VALUE')
+                  DSCNTDESC     30A         COLHDG('DISCOUNT DESCRIPTION')
+                K DSCNTCODE

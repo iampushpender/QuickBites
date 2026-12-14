@@ -1,0 +1,8 @@
+                R CARTDTLR
+                  CRTDTLOD      10A         COLHDG('ORDER  NO')
+                  CRTDTLID      10A         COLHDG('PRODUCT ID')
+                  CRTDTLNM      30A         COLHDG('PRODUCT NAME')
+                  CRTDTLQTY      1S 0       COLHDG('PRODUCT QTY')
+                  CRTDTLMRP      5S 2       COLHDG('PRODUCT PRICE')
+                  CRTDTLAMT      6S 2       COLHDG('PRODUCT AMOUNT')
+                K CRTDTLID

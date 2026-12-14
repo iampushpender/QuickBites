@@ -1,0 +1,7 @@
+                R TEMPCARTR
+                  TCTPRDTID     10A         COLHDG('PRODUCT ID')
+                  TCTPRDTNM     30A         COLHDG('PRODUCT NAME')
+                  TCTPRDTQTY     1S 0       COLHDG('PRODUCT QTY')
+                  TCTPRDTMRP     5S 2       COLHDG('PRODUCT PRICE')
+                  TCTPRDTAMT     6S 2       COLHDG('PRODUCT AMOUNT')
+                K TCTPRDTID

@@ -1,0 +1,14 @@
+                R QBORDERPFR
+                  ORDERID       10A         COLHDG('ORDER ID')
+                  RESTID        10A         COLHDG('RESTAURANT ID')
+                  USERID        10A         COLHDG('CUSTOMER ID')
+                  ORDERDATE      8S 0       COLHDG('ORDER DATE')
+                  INVOICEAMT     6S 2       COLHDG('INVOICE AMOUNT')
+                  DLVRYADD      50A         COLHDG('DELIVERY ADDRESS')
+                  DLVRYLMRK     50A         COLHDG('DELIVERY LANDMARK')
+                  DLVRYPIN       6S 0       COLHDG('PINCODE')
+                  CITY          30A         COLHDG('CITY')
+                  STATE         30A         COLHDG('STATE')
+                  COUNTRY        5A         COLHDG('COUNTRY')
+                  ORDERSTS      10A         COLHDG('ORDER STATUS')
+                K ORDERID

@@ -1,0 +1,7 @@
+                R QBPRDTCR
+                  PRRSTID       10A         COLHDG('RESTAURANT ID')
+                  PRID          10A         COLHDG('PRODUCT ID')
+                  PRNAME        30A         COLHDG('PRODUCT NAME')
+                  PRPRICE        5S 2       COLHDG('PRICE')
+                  PRDESC       100A         COLHDG('DESCRIPTION')
+                K PRID

@@ -1,0 +1,4 @@
+                R PCSRECFMT
+                  PINCODE        6S 0       COLHDG('PINCODE')
+                  CITY          30A         COLHDG('CITY NAME')
+                  STATE         30A         COLHDG('STATE NAME')

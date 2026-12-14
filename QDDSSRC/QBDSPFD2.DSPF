@@ -1,0 +1,1284 @@
+     A*%%TS  SD  20221211  170220  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A*%%EC
+     A                                      DSPSIZ(24 80 *DS3)
+     A                                      INDARA
+     A          R PINPRMPT
+     A*%%TS  SD  20221203  053355  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      WINDOW(5 16 10 40)
+     A                                      CA12(12 'Previous')
+     A                                      CF04(04 'D2F4')
+     A                                      CA05(05 'REFRESH')
+     A                                      RTNCSRLOC(*RECNAME &CSRREC &CSRFLD)
+     A                                      OVERLAY
+     A                                      WDWBORDER((*COLOR BLU) (*CHAR '****-
+     A                                      ****'))
+     A                                  1 16'Select Menu'
+     A                                      DSPATR(UL)
+     A                                      COLOR(WHT)
+     A                                  3  2'Enter your Pincode to select the m-
+     A                                      enu'
+     A                                  4  2'from your nearest region.'
+     A                                  6  2'Select Pincode :'
+     A            SELPINMENU     6S 0B  6 20DSPATR(&SELPMATTR)
+     A  26                                  DSPATR(PC)
+     A            SELPMATTR      1A  P
+     A                                  6 28'[F4=Prompt]'
+     A                                      COLOR(BLU)
+     A                                  8  2'F12=Previous'
+     A                                      COLOR(BLU)
+     A            CSRREC        10A  H
+     A            CSRFLD        10A  H
+     A            SELPINEMSG    35A  O  9  2COLOR(WHT)
+     A          R USERMENU
+     A*%%TS  SD  20221209  010353  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      CA03(03 'Exit')
+     A                                      CA05(05 'Refresh')
+     A                                      CA12(12 'Log Out')
+     A                                      RTNCSRLOC(*RECNAME &CSRREC &CSRFLD)
+     A                                      OVERLAY
+     A                                  1 36'QuikBites'
+     A                                      COLOR(PNK)
+     A                                  2 28'Your Own Food Delivery App'
+     A                                      COLOR(WHT)
+     A                                  1 71DATE
+     A                                      EDTCDE(Y)
+     A                                  2 71TIME
+     A                                  6  2'SELECT:'
+     A                                 21  2'Selec or Command '
+     A                                 22  2'=->'
+     A            USROPT         1S 0B 22  7DSPATR(&MOPTATR)
+     A  46                                  DSPATR(PC)
+     A            MOPTATR        1A  P
+     A            CSRREC        10A  H
+     A            CSRFLD        10A  H
+     A                                  3 34'Customer Menu'
+     A                                  1  3'Welcome'
+     A            DUSRNAME      10A  O  1 12
+     A                                  8  2'1. View Menu & Place Order.'
+     A                                  9  2'2. My Orders'
+     A                                 10  2'3. View Restaurant/Product Ratings'
+     A                                 11  2'4. View/Manage Complaints'
+     A                                 21 80' '
+     A                                 12  2'5. View Discounts And Offers'
+     A                                 13  2'6. Change Password.'
+     A                                 14  2'7. View Profile.'
+     A          R PINSFL2                   SFL
+     A*%%TS  SD  20221029  170219  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A            CTLFLD2        1Y 0H      SFLCHCCTL
+     A            PINSEL2        6S 0O  2  3
+     A          R PINCTL2                   SFLCTL(PINSFL2)
+     A*%%TS  SD  20221029  170219  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      SFLPAG(0005)
+     A                                      WINDOW(07 20 8 16 *NOMSGLIN)
+     A                                      CA12(12 'CANCEL')
+     A  25                                  SFLDSP
+     A  25                                  SFLDSPCTL
+     A N25                                  SFLCLR
+     A  25                                  SFLEND(*SCRBAR *MORE)
+     A                                      SFLSIZ(&NBRREC2)
+     A                                      SFLSNGCHC(*SLTIND)
+     A                                      USRRSTDSP
+     A                                      OVERLAY
+     A                                      WDWTITLE((*TEXT &PINTTL2))
+     A                                      WDWTITLE((*TEXT ' SPACE=SELECT') *L-
+     A                                      EFT *BOTTOM)
+     A            TOPREC         4S 0H      SFLRCDNBR(*TOP)
+     A            TOPRECIN       5S 0H      SFLSCROLL
+     A            NBRREC2        5S 0P
+     A            PINTTL2       12A  P
+     A                                  8  2'F12=PREVIOUS'
+     A                                      COLOR(BLU)
+     A*
+     A          R QBFTRD2
+     A*%%TS  SD  20221203  112057  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A            QBEMSGD2      70A  O 24  3COLOR(WHT)
+     A            QBFKEYSD2     70A  O 23  3COLOR(BLU)
+     A          R ODRMENUSFL                SFL
+     A*%%TS  SD  20221129  051231  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A            MNPRDOPT       1S 0I 13  2VALUES(0 1 5)
+     A            MNPRDID       10A  O 13  7
+     A            MNPRDNM       30A  O 13 19
+     A            MNAVGRATE      3Y 1O 13 69EDTCDE(1)
+     A            MNQTY          1S 0B 13 54
+     A            MNMRP          5Y 2O 13 61EDTWRD('   .  ')
+     A          R ODRMENUCTL                SFLCTL(ODRMENUSFL)
+     A*%%TS  SD  20221203  050437  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      SFLSIZ(1000)
+     A                                      SFLPAG(0006)
+     A                                      CA05(05 'Refresh')
+     A                                      CA08(08 'Confirm')
+     A                                      CA12(12 'Cancel')
+     A                                      OVERLAY
+     A  27                                  SFLDSP
+     A  28                                  SFLDSPCTL
+     A  29                                  SFLCLR
+     A  30                                  SFLEND(*MORE)
+     A                                  1 36'QUIKBITES'
+     A                                      DSPATR(UL)
+     A                                      COLOR(PNK)
+     A                                  2 28'Your Own Food Delivery App'
+     A                                      COLOR(WHT)
+     A                                  1 73DATE
+     A                                      EDTCDE(Y)
+     A                                  2 73TIME
+     A                                  1  2'Welcome'
+     A            DUSRNAME      10A  O  1 11
+     A                                  4  2'Type option, press Enter.'
+     A                                      COLOR(BLU)
+     A                                  5  3'1=Add to cart  5=Description'
+     A                                      COLOR(BLU)
+     A                                  3 39'Menu'
+     A                                 12  2'Opt'
+     A                                      COLOR(WHT)
+     A                                 12  7'Product ID'
+     A                                      COLOR(WHT)
+     A                                 12 19'Product Name'
+     A                                      COLOR(WHT)
+     A                                 12 51'Quantity'
+     A                                      COLOR(WHT)
+     A                                 12 61'Price'
+     A                                      COLOR(WHT)
+     A                                 12 69'Rating'
+     A                                      COLOR(WHT)
+     A                                  5 36'Position to.:'
+     A                                      COLOR(BLU)
+     A                                  8  2'Restaurant ID...:'
+     A                                      COLOR(BLU)
+     A                                  7  2'Restaurant Name.:'
+     A                                      COLOR(BLU)
+     A            MNRESNAME     30A  O  7 20
+     A            MNRESID       10A  O  8 20
+     A            MNPOSNM       30A  B  5 50CHECK(LC)
+     A                                 10 18'Enter Quantity and press Enter To -
+     A                                      Add to Cart'
+     A                                      COLOR(WHT)
+     A          R ADDCARTSFL                SFL
+     A*%%TS  SD  20221202  094043  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A            CARTOPT        1A  I 14  3VALUES('X' ' ')
+     A            CARTPRDID     10A  O 14  8
+     A            CARTPRDNM     30A  O 14 21
+     A            CARTPRDMRP     5Y 2O 14 54EDTWRD('   .  ')
+     A            CARTQTY        1S 0O 14 64
+     A            CARTTOTAL      6Y 2O 14 70EDTWRD('    .  ')
+     A          R ADDCARTCTL                SFLCTL(ADDCARTSFL)
+     A*%%TS  SD  20221203  050437  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      SFLSIZ(0100)
+     A                                      SFLPAG(0006)
+     A                                      CA08(08 'Confirm')
+     A                                      CA12(12 'Cancel')
+     A                                      CA06(06 'Delete Cart')
+     A                                      CA02(02 'Add discount')
+     A                                      OVERLAY
+     A  31                                  SFLDSP
+     A  32                                  SFLDSPCTL
+     A  33                                  SFLCLR
+     A  31                                  SFLEND(*MORE)
+     A                                  1 36'QUIKBITES'
+     A                                      COLOR(PNK)
+     A                                      DSPATR(UL)
+     A                                  2 28'Your Own Food Delivery App'
+     A                                      COLOR(WHT)
+     A                                  3 36'Order Cart'
+     A                                  4  2'Type option, press Enter.'
+     A                                      COLOR(BLU)
+     A                                  5  3'X=Remove Items from Cart'
+     A                                      COLOR(BLU)
+     A                                 12  3'Opt'
+     A                                      COLOR(WHT)
+     A                                 12  8'Product ID'
+     A                                      COLOR(WHT)
+     A                                 12 21'Product Type'
+     A                                      COLOR(WHT)
+     A                                 12 54'Price'
+     A                                      COLOR(WHT)
+     A                                 12 64'Qty'
+     A                                      COLOR(WHT)
+     A                                 12 71'Total'
+     A                                      COLOR(WHT)
+     A                                  6 54'Amount.......:'
+     A                                      COLOR(WHT)
+     A                                  7 54'Discount.....:'
+     A                                      COLOR(WHT)
+     A                                  8 54'GST (18%)....:'
+     A                                      COLOR(WHT)
+     A                                  9 54'Invoice Amt..:'
+     A                                      COLOR(WHT)
+     A            TOTALAMT       6Y 2O  6 70EDTWRD('    .  ')
+     A            DSCNTAPPLD     6Y 2O  7 70EDTWRD('    .  ')
+     A            GSTAPPLD       6Y 2O  8 70EDTWRD('    .  ')
+     A            INVOICEAMT     6Y 2O  9 70EDTWRD('    .  ')
+     A                                  1  3'Welcome'
+     A            DUSRNAME      10   O  1 11
+     A          R DSPPRDT
+     A*%%TS  SD  20221203  050437  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      CA12(12 'previous')
+     A                                      OVERLAY
+     A                                  1 36'QUIKBITES'
+     A                                      COLOR(PNK)
+     A                                  2 28'Your Own Food Delivery App'
+     A                                      COLOR(WHT)
+     A                                  3 31'Product Description'
+     A                                  7  3'PRODUCT ID...........:'
+     A                                      COLOR(BLU)
+     A                                  9  3'PRODUCT NAME.........:'
+     A                                      COLOR(BLU)
+     A                                 15  3'PRODUCT DESCRIPTION..:'
+     A                                      COLOR(BLU)
+     A                                  1 73DATE
+     A                                      EDTCDE(Y)
+     A                                  2 73TIME
+     A                                  1  3'WELCOME'
+     A            DUSRNAME      10A  O  1 12
+     A                                 11  3'PRODUCT PRICE........:'
+     A                                      COLOR(BLU)
+     A                                 13  3'PRODUCT RATINGS......:'
+     A                                      COLOR(BLU)
+     A            DSPPRDTID     10A  O  7 28
+     A            DSPPRDTNM     30A  O  9 28
+     A            DSPPRDTMRP     5Y 2O 11 28EDTWRD('   .  ')
+     A            DSPPRDTRTG     3Y 1O 13 28EDTWRD('  . ')
+     A            DSPPRDTDSC   100A  O 15 28
+     A          R DSCCNTSCR
+     A*%%TS  SD  20221130  055622  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      WINDOW(8 20 10 45)
+     A                                      CA12(12 'previous')
+     A                                      WDWBORDER((*CHAR '********'))
+     A                                      USRRSTDSP
+     A                                  1 17'Apply Discount'
+     A                                      COLOR(YLW)
+     A                                      DSPATR(UL)
+     A                                  3  9'Discount Code :'
+     A            INPDSCCODE    10A  B  3 27DSPATR(&INPDSCCDAT)
+     A                                      CHECK(LC)
+     A            INPDSCCDAT     1A  P
+     A                                  5  7'Type Discount Code And Press Enter'
+     A                                      COLOR(BLU)
+     A                                  8  2'F12=Previous'
+     A                                      COLOR(BLU)
+     A            DSCEMSG       40A  O  9  2COLOR(WHT)
+     A          R PYMNTPRMPT
+     A*%%TS  SD  20221206  150903  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      WINDOW(5 16 12 45)
+     A                                      WDWBORDER((*CHAR '********'))
+     A                                      CA12(12 'Previous')
+     A                                  1 14'Complete The Payment'
+     A                                      COLOR(BLU)
+     A                                      DSPATR(UL)
+     A            SELPM          2Y 0B  5  2SNGCHCFLD
+     A  35                                  DSPATR(PC)
+     A                                      CHOICE(1 '>UPI   ')
+     A                                      CHOICE(2 '>DEBIT CARD')
+     A                                  3  4'Select Payment Method'
+     A                                      COLOR(WHT)
+     A                                 11  3'ENTER=Proceed to Payment  F12=Canc-
+     A                                      el'
+     A                                      COLOR(BLU)
+     A                                  8  4'Amount Payable : Rs.'
+     A            AMT2PAY        6Y 2O  8 26EDTWRD('    .  ')
+     A          R PYMNTUPI
+     A*%%TS  SD  20221206  150903  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      WINDOW(5 16 10 45)
+     A                                      CA12(12 'Cancel')
+     A                                      WDWBORDER((*CHAR '********'))
+     A                                      USRRSTDSP
+     A                                  1 14'Complete The Payment'
+     A                                      COLOR(BLU)
+     A                                      DSPATR(UL)
+     A                                  3  4'Enter your UPI Details'
+     A                                      COLOR(WHT)
+     A                                  8  4'ENTER=Pay   F12=Cancel'
+     A                                      COLOR(BLU)
+     A                                  4  4'Amount Payable : Rs.'
+     A            AMTPAYUPI      6Y 2O  4 25EDTWRD('    .  ')
+     A                                  5  4'UPI ID..:'
+     A                                      COLOR(BLU)
+     A            PAYUPI        17A  B  5 14DSPATR(&UPIIDATR)
+     A  36                                  DSPATR(PC)
+     A            UPIIDATR       1A  P
+     A            UPIEMSG       35A  O  9  4COLOR(WHT)
+     A                                  6  4'UPI PIN.:'
+     A                                      COLOR(BLU)
+     A            UPIPIN         6S 0B  6 14DSPATR(&UPIPINATR)
+     A  37                                  DSPATR(PC)
+     A            UPIPINATR      1A  P
+     A          R PYMNTCCDC
+     A*%%TS  SD  20221206  150903  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      WINDOW(5 16 12 56)
+     A                                      CA12(12 'Cancel')
+     A                                      WDWBORDER((*CHAR '********'))
+     A                                      USRRSTDSP
+     A                                  1 19'Complete The Payment'
+     A                                      COLOR(BLU)
+     A                                      DSPATR(UL)
+     A                                  3  4'Enter Your Card Details'
+     A                                      COLOR(WHT)
+     A                                 10  4'ENTER=Proceed to Payment  F12=Canc-
+     A                                      el'
+     A                                      COLOR(BLU)
+     A                                  4  4'Amount Payable : Rs.'
+     A                                      COLOR(BLU)
+     A            AMTPAYDC       6Y 2O  4 25EDTWRD('    .  ')
+     A                                  5  4'Card Number....:'
+     A                                      COLOR(BLU)
+     A                                  6  4'Card Holder....:'
+     A                                      COLOR(BLU)
+     A                                  7  4'Expiry Month...:'
+     A                                      COLOR(BLU)
+     A                                  8  4'CVV............:'
+     A                                      COLOR(BLU)
+     A            CARDNO        16Y 0B  5 21EDTWRD('    -    -    -    ')
+     A  38                                  DSPATR(PC)
+     A                                      DSPATR(&CARDNOATR)
+     A            CARDNOATR      1A  P
+     A            CRDCVV         3S 0B  8 21DSPATR(&CARDCVVATR)
+     A  42                                  DSPATR(PC)
+     A            CARDCVVATR     1A  P
+     A            PAYCCEMSG     50A  O 11  4COLOR(WHT)
+     A            CRDHLDNUM     30A  B  6 21DSPATR(&CARDHLDATR)
+     A  39                                  DSPATR(PC)
+     A            CARDHLDATR     1A  P
+     A            EXPYY          2S 0B  7 43DSPATR(&CARDYYATR)
+     A  41                                  DSPATR(PC)
+     A            CARDYYATR      1A  P
+     A            EXPMM          2S 0B  7 21
+     A  40                                  DSPATR(PC)
+     A                                      DSPATR(&CARDMMATR)
+     A            CARDMMATR      1A  P
+     A                                  7 26'Expiry Year....:'
+     A                                      COLOR(BLU)
+     A          R ODRCRTSCR
+     A*%%TS  SD  20221203  050437  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      CA12(12 'Go to Main Menu')
+     A                                  1 36'QUIKBITES'
+     A                                      COLOR(PNK)
+     A                                  2 28'Your Own Food Delivery App'
+     A                                      COLOR(WHT)
+     A                                  3 32'Order Confirmation'
+     A                                  1 73DATE
+     A                                      EDTCDE(Y)
+     A                                  2 73TIME
+     A                                  1  3'Welcome'
+     A            DUSRNAME      10A  O  1 12
+     A                                  5 11'**********************************-
+     A                                      *************************'
+     A                                  6 11'*'
+     A                                  6 69'*'
+     A                                  7 11'*'
+     A                                  7 69'*'
+     A                                  8 11'*'
+     A                                  8 69'*'
+     A                                  9 11'*'
+     A                                  9 69'*'
+     A                                 10 11'*'
+     A                                 10 69'*'
+     A                                 11 11'*'
+     A                                 11 69'*'
+     A                                 12 11'*'
+     A                                 12 69'*'
+     A                                 13 11'*'
+     A                                 13 69'*'
+     A                                 14 11'*'
+     A                                 14 69'*'
+     A                                 15 11'*'
+     A                                 15 69'*'
+     A                                 16 11'*'
+     A                                 16 69'*'
+     A                                 17 11'*'
+     A                                 17 69'*'
+     A                                 18 11'*'
+     A                                 18 69'*'
+     A                                 19 11'**********************************-
+     A                                      *************************'
+     A                                  8 25'Your Order Is Successful!!!'
+     A                                      COLOR(YLW)
+     A                                 10 22'Order Number :'
+     A                                  7 36'WooHoo!'
+     A                                 12 26'Your Order is Under Process'
+     A                                      COLOR(BLU)
+     A                                 13 37'And'
+     A                                      COLOR(BLU)
+     A                                 14 24'Will be Delivered Within  2 Hrs'
+     A                                      COLOR(BLU)
+     A                                 16 23'Thanks For Ordering On QUIKBITES'
+     A            ODCRODID      10A  O 10 39
+     A                                 23  6'F12= Back To Main Menu'
+     A                                      COLOR(BLU)
+     A          R ODRHISSFL                 SFL
+     A*%%TS  SD  20221205  012407  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A            ODHISOPT       1S 0I 10  4VALUES(5)
+     A            ODHISODID     10A  O 10 13
+     A            ODHISDATE      8Y 0O 10 28EDTWRD('  /  /    ')
+     A            ODHISAMT       6Y 2O 10 44EDTWRD('    .  ')
+     A            ODHISSTS      10A  O 10 61
+     A          R ODRHISCTL                 SFLCTL(ODRHISSFL)
+     A*%%TS  SD  20221209  030340  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      TEXT('y')
+     A                                      CA12(12 'Cancel')
+     A                                      CA05(05 'Refresh')
+     A                                      OVERLAY
+     A  43                                  SFLDSP
+     A  44                                  SFLDSPCTL
+     A  45                                  SFLCLR
+     A  43                                  SFLEND(*MORE)
+     A                                      SFLSIZ(1000)
+     A                                      SFLPAG(0005)
+     A                                  1 36'QUIKBITES'
+     A                                      COLOR(PNK)
+     A                                      DSPATR(UL)
+     A                                  2 28'Your Own Food Delivery App'
+     A                                      COLOR(WHT)
+     A                                  3 34'Order History'
+     A                                  1 72DATE
+     A                                      EDTCDE(Y)
+     A                                  2 72TIME
+     A                                  1  3'Welcome'
+     A            DUSRNAME      10A  O  1 12
+     A                                  5  3'Type option, press Enter.'
+     A                                      COLOR(BLU)
+     A                                  6  4'5=View Order Details'
+     A                                      COLOR(BLU)
+     A                                  9  4'Opt'
+     A                                      COLOR(WHT)
+     A                                  9 13'Order ID'
+     A                                      COLOR(WHT)
+     A                                  9 28'Order Date'
+     A                                      COLOR(WHT)
+     A                                  9 44'Invoice Amt'
+     A                                      COLOR(WHT)
+     A                                  9 61'Status'
+     A                                      COLOR(WHT)
+     A                                  4 51'Position to...:'
+     A                                      COLOR(BLU)
+     A            ODHISPOS2     10A  I  4 67CHECK(LC)
+     A          R ODRDTLSCR
+     A*%%TS  SD  20221203  135627  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                  1  3'Welcome'
+     A            DUSRNAME      10   O  1 11
+     A                                  1 36'QUIKBITES'
+     A                                      DSPATR(UL)
+     A                                      COLOR(PNK)
+     A                                  2 27'Your Own Food Delivery App'
+     A                                      COLOR(WHT)
+     A                                  1 72DATE
+     A                                      EDTCDE(Y)
+     A                                  2 72TIME
+     A                                  3 32'View Order Details'
+     A                                  6  3'ORDER ID ........:'
+     A                                  7  3'RESTAURANT ID ...:'
+     A                                  6 45'ORDER DATE........:'
+     A                                  4  1'**********************************-
+     A                                      ***********************************-
+     A                                      ***********'
+     A                                      COLOR(YLW)
+     A                                  7 45'ORDER INVOICE AMT.:'
+     A          R ODRDTLSFL                 SFL
+     A*%%TS  SD  20221205  003320  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      TEXT('Y')
+     A            PDNAMEDTL     30A  O 16  3
+     A            PDQTYDTL       1S 0O 16 37
+     A            PDMRPDTL       5Y 2O 16 52EDTWRD('   .  ')
+     A            PDAMTDTL       6Y 2O 16 68EDTWRD('    .  ')
+     A          R ODRDTLCTL                 SFLCTL(ODRDTLSFL)
+     A*%%TS  SD  20221209  053835  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      SFLSIZ(1000)
+     A                                      SFLPAG(0003)
+     A                                      CA12(12 'cancel')
+     A                                      CA02(02 'cancel order')
+     A                                      CA06(06 'Rate Restaurant and Produc-
+     A                                      ts')
+     A                                      OVERLAY
+     A  46                                  SFLDSP
+     A  47                                  SFLDSPCTL
+     A  48                                  SFLCLR
+     A  46                                  SFLEND(*MORE)
+     A                                  1  3'Welcome'
+     A            DUSRNAME      10A  O  1 11
+     A                                  1 36'QUIKBITES'
+     A                                      DSPATR(UL)
+     A                                      COLOR(PNK)
+     A                                  2 28'Your Own Food Delivery App'
+     A                                      COLOR(WHT)
+     A                                  1 72DATE
+     A                                      EDTCDE(Y)
+     A                                  2 72TIME
+     A                                  3 32'View Order Details'
+     A                                  5  3'ORDER ID .........:'
+     A                                      COLOR(BLU)
+     A                                  5 41'ORDER DATE.........:'
+     A                                      COLOR(BLU)
+     A                                  6  3'RESTAURANT ID.....:'
+     A                                      COLOR(BLU)
+     A                                  6 41'ORDER INVOICE AMT..:'
+     A                                      COLOR(BLU)
+     A                                  7  3'RESTAURANT NAME...:'
+     A                                      COLOR(BLU)
+     A                                  8  3'SHIPPING ADDRESS..:'
+     A                                      COLOR(BLU)
+     A                                  9  3'LANDMARK..........:'
+     A                                      COLOR(BLU)
+     A                                 10  3'CITY..............:'
+     A                                      COLOR(BLU)
+     A                                 11  3'STATE.............:'
+     A                                      COLOR(BLU)
+     A                                 10 57'PINCODE...:'
+     A                                      COLOR(BLU)
+     A                                 11 57'COUNTRY...:'
+     A                                      COLOR(BLU)
+     A                                 15  3'PRODUCT NAME'
+     A                                      COLOR(WHT)
+     A                                 15 37'QUANTITY'
+     A                                      COLOR(WHT)
+     A                                 15 52'PRICE'
+     A                                      COLOR(WHT)
+     A                                 15 68'AMOUNT'
+     A                                      COLOR(WHT)
+     A                                 12  3'ORDER STATUS......:'
+     A                                      COLOR(BLU)
+     A                                 14  1'**********************************-
+     A                                      ***********************************-
+     A                                      ***********'
+     A                                      COLOR(BLU)
+     A            ORDRID5       10A  O  5 23
+     A            RESTID5D      10A  O  6 23
+     A            ORDRRSTNM5    30A  O  7 23
+     A            ORDRADD5      50A  O  8 23
+     A            ORDRLMK5      50A  O  9 23
+     A            ORDRCTY5      30A  O 10 23
+     A            ORDRSTS5      30A  O 11 23
+     A            ORDRSTTS5     10A  O 12 23
+     A            ORDRPIN5       6S 0O 10 69
+     A            ORDRCNTRY5     5A  O 11 69
+     A            ORDRDT5        8Y 0O  5 62EDTWRD('  /  /    ')
+     A            ORDRINV5       6Y 2O  6 62EDTWRD('    .  ')
+     A          R DISCNTSFL                 SFL
+     A*%%TS  SD  20221205  053004  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      TEXT('y')
+     A            DSCNTCODE R        O  7  3REFFLD(QBOFFR/DSCNTCODE PKCASESTD/Q-
+     A                                      BOFFERPF)
+     A            DSCNTVAL  R        O  7 22REFFLD(QBOFFR/DSCNTVAL PKCASESTD/QB-
+     A                                      OFFERPF)
+     A            DSCNTDESC R        O  7 43REFFLD(QBOFFR/DSCNTDESC PKCASESTD/Q-
+     A                                      BOFFERPF)
+     A          R DISCNTCTL                 SFLCTL(DISCNTSFL)
+     A*%%TS  SD  20221205  045646  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      CA12(12 'CANCEL')
+     A                                      OVERLAY
+     A  49                                  SFLDSP
+     A  50                                  SFLDSPCTL
+     A N49                                  SFLCLR
+     A  49                                  SFLEND(*MORE)
+     A                                      SFLSIZ(1000)
+     A                                      SFLPAG(0005)
+     A                                  1 36'QUIKBITES'
+     A                                      COLOR(PNK)
+     A                                      DSPATR(UL)
+     A                                  2 28'Your Own Food Delivery App'
+     A                                      COLOR(WHT)
+     A                                  3 29'View Discounts & Offers'
+     A                                  6  3'Discount Code'
+     A                                      COLOR(WHT)
+     A                                  6 22'Discount Value'
+     A                                      COLOR(WHT)
+     A                                  6 43'Description'
+     A                                      COLOR(WHT)
+     A                                  1 72DATE
+     A                                      EDTCDE(Y)
+     A                                  2 72TIME
+     A                                  1  3'Welcome'
+     A            DUSRNAME      10   O  1 12
+     A          R PSNLCMPSFL                SFL
+     A*%%TS  SD  20221206  070838  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      TEXT('y')
+     A            PSNLOPT        1S 0I 11  3VALUES(0 5)
+     A            CPID      R        O 11 10REFFLD(QBCMPPFR/CPID PKCASESTD/QBCM-
+     A                                      PPF)
+     A            CPRESID   R        O 11 28REFFLD(QBCMPPFR/CPRESID PKCASESTD/Q-
+     A                                      BCMPPF)
+     A            CPDATE    R        O 11 48REFFLD(QBCMPPFR/CPDATE PKCASESTD/QB-
+     A                                      CMPPF)
+     A                                      EDTWRD('  /  /    ')
+     A            CPSTATUS  R        O 11 64REFFLD(QBCMPPFR/CPSTATUS PKCASESTD/-
+     A                                      QBCMPPF)
+     A          R PSNLCMPCTL                SFLCTL(PSNLCMPSFL)
+     A*%%TS  SD  20221206  133111  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      SFLSIZ(1000)
+     A                                      SFLPAG(0005)
+     A                                      CA12(12 'Cancel')
+     A                                      CA05(05 'Refresh')
+     A                                      CA06(06 'File Complaint')
+     A                                      OVERLAY
+     A  51                                  SFLDSP
+     A  52                                  SFLDSPCTL
+     A N51                                  SFLCLR
+     A  51                                  SFLEND(*MORE)
+     A                                  1 36'QUIKBITES'
+     A                                      COLOR(PNK)
+     A                                      DSPATR(UL)
+     A                                  2 28'Your Own Food Delivery App'
+     A                                      COLOR(WHT)
+     A                                  3 29'Check Complaints Status'
+     A                                  1  3'Welcome'
+     A            DUSRNAME      10A  O  1 11
+     A                                  1 72DATE
+     A                                      EDTCDE(Y)
+     A                                  2 72TIME
+     A                                  7  3'User ID........:'
+     A                                      COLOR(BLU)
+     A                                  8  3'Username.......:'
+     A                                      COLOR(BLU)
+     A            DUSRID1       10A  O  7 20
+     A            DUSRNAME1     30A  O  8 20
+     A                                  4  3'Type option, press Enter.'
+     A                                      COLOR(BLU)
+     A                                  5  4'5=Complaint Details'
+     A                                      COLOR(BLU)
+     A                                 10  3'Opt'
+     A                                      COLOR(WHT)
+     A                                 10 10'Complaint ID'
+     A                                      COLOR(WHT)
+     A                                 10 28'Restuarant ID'
+     A                                      COLOR(WHT)
+     A                                 10 48'Date'
+     A                                      COLOR(WHT)
+     A                                 10 64'Status'
+     A                                      COLOR(WHT)
+     A                                  5 51'Position To..:'
+     A                                      COLOR(BLU)
+     A            PSNLPOS1      10A  I  5 66CHECK(LC)
+     A          R FILECMPWDW
+     A*%%TS  SD  20221206  051323  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      WINDOW(7 12 12 45)
+     A                                      CA12(12 'cancel')
+     A                                      CA05(05 'Refresh')
+     A                                      WDWBORDER((*COLOR BLU) (*CHAR '****-
+     A                                      ****'))
+     A                                      RMVWDW
+     A                                      USRRSTDSP
+     A                                  1 17'File Complaint'
+     A                                      COLOR(BLU)
+     A                                      DSPATR(UL)
+     A                                  3  2'Enter Order Id to File Complaint'
+     A                                      COLOR(WHT)
+     A                                  5  3'Order ID....:'
+     A            CMPWDWODID    10A  B  5 17CHECK(LC)
+     A                                      DSPATR(&CWODRATR)
+     A  53                                  DSPATR(PC)
+     A            CWODRATR       1A  P
+     A                                 10  3'F5 = Refresh   F12=Previous'
+     A                                      COLOR(BLU)
+     A            CMPWDWEMSG    40A  O 11  3COLOR(WHT)
+     A                                  7  3'Press ENTER To File Complaint'
+     A                                      COLOR(BLU)
+     A          R FILECMPSCR
+     A*%%TS  SD  20221206  113924  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      CA05(05 'Refresh')
+     A                                      CA12(12 'Previous')
+     A                                      CA08(08 'Confirm')
+     A                                      OVERLAY
+     A                                  1 36'QUIKBITES'
+     A                                      COLOR(PNK)
+     A                                      DSPATR(UL)
+     A                                  2 28'Your Own Food Delivery App'
+     A                                      COLOR(WHT)
+     A                                  3 33'Raise Complaints'
+     A                                  2  1DATE
+     A                                      EDTCDE(Y)
+     A                                  3  1TIME
+     A                                  1  3'Welcome'
+     A            DUSRNAME      10A  O  1 11
+     A                                  6  2'User ID...........:'
+     A                                      COLOR(BLU)
+     A                                  9  2'Restaurant Name ..:'
+     A                                      COLOR(BLU)
+     A                                  7  2'Order ID..........:'
+     A                                      COLOR(BLU)
+     A            FCUSRID       10A  O  6 22
+     A            FCODRID       10A  O  7 22
+     A            FCRESNM       30A  O  9 22
+     A                                  6 36'User Name...:'
+     A                                      COLOR(BLU)
+     A                                  7 36'Order Date..:'
+     A                                      COLOR(BLU)
+     A            FCUSRNM       30A  O  6 50
+     A            FCODRDT        8Y 0O  7 50EDTWRD('  /  /    ')
+     A                                 11 33'Complaint Title'
+     A                                      COLOR(BLU)
+     A                                 11  2'*****************************'
+     A                                      COLOR(BLU)
+     A                                 11 50'******************************'
+     A                                      COLOR(BLU)
+     A                                 13  2'Subject.................:'
+     A                                      COLOR(BLU)
+     A                                 15  2'Complaint Description...:'
+     A                                      COLOR(BLU)
+     A            FCCMPTTL      50A  B 13 28DSPATR(&FCTTLATR)
+     A  54                                  DSPATR(PC)
+     A            FCTTLATR       1A  P
+     A            FCCMPDESC    213A  B 15 28DSPATR(&FCDSCATR)
+     A  55                                  DSPATR(PC)
+     A            FCDSCATR       1A  P
+     A                                  8  2'Restaurant ID.....:'
+     A                                      COLOR(BLU)
+     A            FCRESID       10A  O  8 22
+     A                                  5  2'Complaint ID......:'
+     A                                      COLOR(BLU)
+     A  99                                  DSPATR(ND)
+     A            CPID          10A  O  5 22
+     A  99                                  DSPATR(ND)
+     A                                 20  2'Complaint Status..:'
+     A                                      COLOR(BLU)
+     A  99                                  DSPATR(ND)
+     A            FCSTATUS      10   O 20 22
+     A  99                                  DSPATR(ND)
+     A          R MNGRTNGS
+     A*%%TS  SD  20221206  132633  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      CA12(12 'Previous')
+     A                                      WINDOW(5 12 10 45)
+     A                                      WDWBORDER((*CHAR '********'))
+     A                                      RMVWDW
+     A                                      USRRSTDSP
+     A                                  1 17'Select Options'
+     A                                      COLOR(BLU)
+     A            SELRT          2Y 0B  5  3SNGCHCFLD
+     A  56                                  DSPATR(PC)
+     A                                      CHOICE(1 'VIEW PRODUCT RATINGS')
+     A                                      CHOICE(2 'VIEW RESTAURANT RATINGS')
+     A                                  3  2'Select Options And Press Enter'
+     A                                      COLOR(WHT)
+     A                                  9  2'F12=Previous'
+     A          R MNRATESFL1                SFL
+     A*%%TS  SD  20221125  061318  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A            RTOPT          1S 0I  8  3
+     A            RTRESID       10A  O  8  8
+     A            RTRESNAME     30A  O  8 24
+     A            RTPINCODE      6S 0O  8 57
+     A            RTRATINGS      3Y 1O  8 68EDTCDE(1)
+     A          R MNRATECTL1                SFLCTL(MNRATESFL1)
+     A*%%TS  SD  20221125  014218  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      SFLSIZ(1000)
+     A                                      SFLPAG(0008)
+     A                                      CA05(05 'REFRESH')
+     A                                      CA12(12 'CANCEL')
+     A                                      OVERLAY
+     A  77                                  SFLDSP
+     A  78                                  SFLDSPCTL
+     A  79                                  SFLCLR
+     A  77                                  SFLEND(*MORE)
+     A                                  1  2'Welcome'
+     A            USRNM         10A  O  1 11
+     A                                  1 36'QUIKBITES'
+     A                                      COLOR(PNK)
+     A                                  2 28'Your Own Food Delivery App'
+     A                                  3 29'View Restaurant Ratings'
+     A                                      COLOR(WHT)
+     A                                  1 73DATE
+     A                                      EDTCDE(Y)
+     A                                  2 73TIME
+     A                                  4  3'Type options, press Enter'
+     A                                      COLOR(BLU)
+     A                                  7  3'Opt'
+     A                                      COLOR(WHT)
+     A                                  4 51'Position to...:'
+     A                                      COLOR(BLU)
+     A            POSRATING     10A  B  4 67COLOR(BLU)
+     A                                      CHECK(LC)
+     A                                  5  4'5=View Details'
+     A                                      COLOR(BLU)
+     A                                  7  8'Restaurant ID'
+     A                                      COLOR(WHT)
+     A                                  7 24'Restaurant Name'
+     A                                      COLOR(WHT)
+     A                                  7 57'Pincode'
+     A                                      COLOR(WHT)
+     A                                  7 68'Ratings'
+     A                                      COLOR(WHT)
+     A*
+     A          R VWRATESFL1                SFL
+     A*%%TS  SD  20221209  071214  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A            STAR          80A  O 11  1
+     A            RTUSRNM       10A  O  8  3
+     A            RTTITLE       10A  O  9  3
+     A            RTRVTITLE     10A  O 10  3
+     A            VWRTUSRNM     10A  O  8 16
+     A            VWRATING       3Y 1O  9 16EDTWRD('  . ')
+     A            VWREVIEW      50A  O 10 16
+     A          R VWRATECTL1                SFLCTL(VWRATESFL1)
+     A*%%TS  SD  20221127  134825  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      CA05(05 'REFRESH')
+     A                                      CA12(12 'CANCEL')
+     A                                      OVERLAY
+     A  77                                  SFLDSP
+     A  78                                  SFLDSPCTL
+     A  79                                  SFLCLR
+     A  77                                  SFLEND(*MORE)
+     A                                      SFLSIZ(1000)
+     A                                      SFLPAG(0003)
+     A                                  1  2'Welcome'
+     A            USRNM         10A  O  1 11
+     A                                  1 36'QUIKBITES'
+     A                                      COLOR(PNK)
+     A                                  2 28'Your Own Food Delivery App'
+     A                                  3 29'View Reviews And Ratings'
+     A                                      COLOR(WHT)
+     A                                  1 73DATE
+     A                                      EDTCDE(Y)
+     A                                  2 73TIME
+     A                                  5  2'RESTAURANT ID.......:'
+     A                                  5 46'AVG RATING..........:'
+     A                                  6  2'RESTAURANT NAME.....:'
+     A            STAR1         80A  O  7  1
+     A            VWRTRESID     10A  O  5 24
+     A            VWRESTNM      30A  O  6 24
+     A            VWAVGRAT       3Y 1O  5 69EDTCDE(1)
+     A          R MNGPRDTSFL                SFL
+     A*%%TS  SD  20221208  005838  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      TEXT('y')
+     A            MNGPRDTOPT     1S 0I  9  3
+     A            PRID      R        O  9  9REFFLD(QBPRDTCR/PRID PKCASESTD/QBPR-
+     A                                      DTCPF)
+     A            PRNAME    R        O  9 22REFFLD(QBPRDTCR/PRNAME PKCASESTD/QB-
+     A                                      PRDTCPF)
+     A            PRRSTID   R        O  9 55REFFLD(QBPRDTCR/PRRSTID PKCASESTD/Q-
+     A                                      BPRDTCPF)
+     A            PRPRICE   R        O  9 72REFFLD(QBPRDTCR/PRPRICE PKCASESTD/Q-
+     A                                      BPRDTCPF)
+     A                                      EDTWRD('   .  ')
+     A          R MNGPRDTCTL                SFLCTL(MNGPRDTSFL)
+     A*%%TS  SD  20221207  032233  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      SFLSIZ(1000)
+     A                                      SFLPAG(0005)
+     A                                      CA12(12 'cancel')
+     A                                      CA05(05 'refresh')
+     A                                      CA06(06 'add product')
+     A                                      OVERLAY
+     A  56                                  SFLDSP
+     A  57                                  SFLDSPCTL
+     A N56                                  SFLCLR
+     A  56                                  SFLEND(*MORE)
+     A                                  1  3'Welcome Manager'
+     A                                  1 36'QUIKBITES'
+     A                                      COLOR(PNK)
+     A                                      DSPATR(UL)
+     A                                  1 72DATE
+     A                                      EDTCDE(Y)
+     A                                  2 72TIME
+     A                                  2 28'Your Own Food Delivery App'
+     A                                      COLOR(WHT)
+     A                                  3 33'Manage Products'
+     A                                  4  3'Type options, press Enter.'
+     A                                      COLOR(BLU)
+     A                                  5  4'2=Edit  4=Delete  5=Display'
+     A                                      COLOR(BLU)
+     A                                  7  3'Opt'
+     A                                      COLOR(WHT)
+     A                                  7  9'Product ID'
+     A                                      COLOR(WHT)
+     A                                  7 55'Restaurant ID'
+     A                                      COLOR(WHT)
+     A                                  7 22'Product Name'
+     A                                      COLOR(WHT)
+     A                                  7 72'Price'
+     A                                      COLOR(WHT)
+     A                                  5 48'Position to..:'
+     A                                      COLOR(BLU)
+     A            MNGPRDTPOS    10A  I  5 64CHECK(LC)
+     A          R DPMNPRDSCR
+     A*%%TS  SD  20221207  055729  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      CA12(12 'cancel')
+     A                                      OVERLAY
+     A                                  1 36'QUIKBITES'
+     A                                      DSPATR(UL)
+     A                                      COLOR(PNK)
+     A                                  2 28'Your Own Food Delivery App'
+     A                                      COLOR(WHT)
+     A                                  1  2'Welcome Manager'
+     A                                  1 72DATE
+     A                                      EDTCDE(Y)
+     A                                  2 72TIME
+     A                                  3 31'View Product Details'
+     A                                  6  2'Restaurant ID.........:'
+     A                                      COLOR(BLU)
+     A                                  7  2'Product ID............:'
+     A                                      COLOR(BLU)
+     A                                  8  2'Product Name..........:'
+     A                                      COLOR(BLU)
+     A                                 10  2'Product Description...:'
+     A                                      COLOR(BLU)
+     A                                  9  2'Product Price.........:'
+     A                                      COLOR(BLU)
+     A            DSPRSID1      10A  O  6 27
+     A            DSPPDID1      10A  O  7 27
+     A            DSPPDNM1      30A  O  8 27
+     A            DSPMRP1        5Y 2O  9 27EDTWRD('   .  ')
+     A            DSPPDDESC1   100A  O 10 27
+     A          R EDMNPRDSCR
+     A*%%TS  SD  20221207  063048  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      CA12(12 'CANCEL')
+     A                                      CA05(05 'REFRESH')
+     A                                      OVERLAY
+     A                                  1 36'QUIKBITES'
+     A                                      DSPATR(UL)
+     A                                      COLOR(PNK)
+     A                                  2 28'Your Own Food Delivery App'
+     A                                      COLOR(WHT)
+     A                                  1  2'Welcome Manager'
+     A                                  1 72DATE
+     A                                      EDTCDE(Y)
+     A                                  2 72TIME
+     A                                  3 31'Edit Product Details'
+     A                                  6  2'Restaurant ID.........:'
+     A                                      COLOR(BLU)
+     A                                  7  2'Product ID............:'
+     A                                      COLOR(BLU)
+     A                                  8  2'Product Name..........:'
+     A                                      COLOR(BLU)
+     A                                 10  2'Product Description...:'
+     A                                      COLOR(BLU)
+     A                                  9  2'Product Price.........:'
+     A                                      COLOR(BLU)
+     A            EDRSID1       10A  O  6 27
+     A            EDPDID1       10A  O  7 27
+     A            EDPDNM1       30A  O  8 27
+     A            EDPDDESC1    100A  O 10 27
+     A            EDMRP1         5Y 2B  9 27EDTWRD('   .  ')
+     A                                      DSPATR(&EDMRP1ATR)
+     A  58                                  DSPATR(PC)
+     A            EDMRP1ATR      1A  P
+     A          R DLTPRDCNF                 SFL
+     A*%%TS  SD  20221208  011030  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A            DLTPRID       10A  O  9  3
+     A            DLTPRNM       30A  O  9 16
+     A            DLTPRRESID    10A  O  9 49
+     A            DLTPRMRP       5Y 2O  9 66EDTWRD('   .  ')
+     A          R DLTPRDCTL                 SFLCTL(DLTPRDCNF)
+     A*%%TS  SD  20221208  091344  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      ALTNAME('y')
+     A                                      CA12(12 'Cancel')
+     A                                      OVERLAY
+     A  59                                  SFLDSP
+     A  59                                  SFLDSPCTL
+     A N59                                  SFLCLR
+     A  59                                  SFLEND(*MORE)
+     A                                      SFLSIZ(1000)
+     A                                      SFLPAG(0010)
+     A                                  3 28'Confirm Delete of Records'
+     A                                      COLOR(TRQ)
+     A                                  5  2'Press Enter to confirm your choice-
+     A                                      s for Delete.'
+     A                                      COLOR(BLU)
+     A                                  6  2'Press F12=Cancel to return to chan-
+     A                                      ge your choices.'
+     A                                      COLOR(BLU)
+     A                                  1 36'QUIKBITES'
+     A                                      COLOR(PNK)
+     A                                  2 28'Your Own Food Delivery App'
+     A                                      COLOR(WHT)
+     A                                  8  3'Product ID   Product Name         -
+     A                                                  Restaurant ID    Price'
+     A                                      COLOR(WHT)
+     A          R ADDPRDSCR
+     A*%%TS  SD  20221209  053835  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      CA12(12 'CANCEL')
+     A                                      CA05(05 'REFRESH')
+     A                                      OVERLAY
+     A                                  1 36'QUIKBITES'
+     A                                      DSPATR(UL)
+     A                                      COLOR(PNK)
+     A                                  2 28'Your Own Food Delivery App'
+     A                                      COLOR(WHT)
+     A                                  1  2'Welcome Manager'
+     A                                  1 72DATE
+     A                                      EDTCDE(Y)
+     A                                  2 72TIME
+     A                                  3 33'Add New Product'
+     A                                  6  2'Restaurant ID.........:'
+     A                                      COLOR(BLU)
+     A                                  7  2'Product ID............:'
+     A                                      COLOR(BLU)
+     A                                  8  2'Product Name..........:'
+     A                                      COLOR(BLU)
+     A                                 10  2'Product Description...:'
+     A                                      COLOR(BLU)
+     A                                  9  2'Product Price.........:'
+     A                                      COLOR(BLU)
+     A            ADRSID2       10A  B  6 27
+     A  60                                  DSPATR(PC)
+     A                                      DSPATR(&ADRSID1ATR)
+     A                                      CHECK(LC)
+     A            ADPDID2       10A  B  7 27DSPATR(&ADPDID1ATR)
+     A  61                                  DSPATR(PC)
+     A                                      CHECK(LC)
+     A            ADPDNM2       30A  B  8 27DSPATR(&ADPDNM1ATR)
+     A  62                                  DSPATR(PC)
+     A                                      CHECK(LC)
+     A            ADPDDESC2    100A  B 10 27DSPATR(&ADDSC1ATR)
+     A  63                                  DSPATR(PC)
+     A                                      CHECK(LC)
+     A            ADDSC1ATR      1A  P
+     A            ADMRP2         5Y 2B  9 27EDTWRD('   .  ')
+     A                                      DSPATR(&ADMRP1ATR)
+     A  64                                  DSPATR(PC)
+     A            ADMRP1ATR      1A  P
+     A            ADPDNM1ATR     1A  P
+     A            ADPDID1ATR     1A  P
+     A            ADRSID1ATR     1A  P
+     A          R RATEPRDRES
+     A*%%TS  SD  20221210  131701  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      WINDOW(4 16 12 40)
+     A                                      CA12(12 'Previous')
+     A                                      WDWBORDER((*CHAR '********'))
+     A                                      RMVWDW
+     A                                 11  3'F12=Previous'
+     A                                      COLOR(BLU)
+     A                                  1 13'Choose Option'
+     A                                      DSPATR(UL)
+     A                                      COLOR(BLU)
+     A            SELRP          2Y 0B  8  4SNGCHCFLD
+     A  80                                  DSPATR(PC)
+     A                                      CHOICE(1 '>RATE RESTAURANT')
+     A                                      CHOICE(2 '>RATE PRODUCT')
+     A                                  3  4'ORDER ID.........:'
+     A                                      COLOR(BLU)
+     A                                  4  4'USER ID..........:'
+     A                                      COLOR(BLU)
+     A                                  5  4'RESTAURANT ID....:'
+     A                                      COLOR(BLU)
+     A            ORDRID6       10A  O  3 24
+     A            DUSRNAME      10A  O  4 24
+     A            RESTID6D      10A  O  5 24
+     A          R RATERESSCR
+     A*%%TS  SD  20221209  070606  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      CA12(12 'Cancel')
+     A                                      CA05(05 'Refresh')
+     A                                      OVERLAY
+     A                                  1 36'QUIKBITES'
+     A                                      COLOR(PNK)
+     A                                      DSPATR(UL)
+     A                                  2 28'Your Own Food Delivery App'
+     A                                      COLOR(WHT)
+     A                                  3 33'Rate Restaurant'
+     A                                  1 71DATE
+     A                                      EDTCDE(Y)
+     A                                  2 71TIME
+     A                                  1  3'Welcome'
+     A            DUSRNAME      10A  O  1 12
+     A                                  5  4'USER ID..........:'
+     A                                      COLOR(BLU)
+     A                                  6  4'ORDER ID.........:'
+     A                                      COLOR(BLU)
+     A                                  7  4'RESTAURANT ID....:'
+     A                                      COLOR(BLU)
+     A                                  9  4'RATING...........:'
+     A                                      COLOR(BLU)
+     A                                 10  4'REVIEW...........:'
+     A                                      COLOR(BLU)
+     A            DUSRNM7       10A  O  5 24
+     A            DORDID7       10A  O  6 24
+     A            DRESID7       10A  O  7 24
+     A            DRATERES7      2S 0B  9 24DSPATR(&DRTRESATR7)
+     A  81                                  DSPATR(PC)
+     A                                      RANGE(1 10)
+     A            DRTRESATR7     1A  P
+     A            DRATERVW7     50A  B 10 24DSPATR(&DRVWRSATR7)
+     A  82                                  DSPATR(PC)
+     A                                      CHECK(LC)
+     A            DRVWRSATR7     1A  P
+     A          R RATEPRDSFL                SFL
+     A*%%TS  SD  20221210  161608  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      TEXT('Y')
+     A            RATEPRDOPT     1S 0I 12  2VALUES(1 0)
+     A            RATEPRDID     10A  O 12  8
+     A            RATEPRDNM     30A  O 12 29
+     A                                 13  8'RATING   :'
+     A                                      COLOR(WHT)
+     A            RATEPRDRTG     2Y 0B 13 29EDTCDE(1)
+     A                                      RANGE(1 10)
+     A                                 14  8'REVIEWS (Optional):'
+     A                                      COLOR(WHT)
+     A            RATEPRDRVW    50A  B 14 29
+     A                                 11  2'OPT   PRODUCT ID           PRODUCT-
+     A                                       NAME'
+     A                                      COLOR(WHT)
+     A                                 15  2'**********************************-
+     A                                      ***********************************-
+     A                                      *********'
+     A                                      COLOR(BLU)
+     A          R RATEPRDCTL                SFLCTL(RATEPRDSFL)
+     A*%%TS  SD  20221210  155318  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      SFLSIZ(1000)
+     A                                      SFLPAG(0002)
+     A                                      TEXT('Y')
+     A                                      CA12(12 'Previous')
+     A                                      CA05(05 'Refresh')
+     A                                      OVERLAY
+     A  83                                  SFLDSP
+     A  84                                  SFLDSPCTL
+     A N83                                  SFLCLR
+     A  83                                  SFLEND(*MORE)
+     A                                  1  2'Welcome'
+     A            DUSRNAME      10A  O  1 11
+     A                                  1 36'QUIKBITES'
+     A                                      COLOR(PNK)
+     A                                      DSPATR(UL)
+     A                                  2 28'Your Own Food Delivery App'
+     A                                      COLOR(WHT)
+     A                                  3 34'Rate Products'
+     A                                  1 72DATE
+     A                                      EDTCDE(Y)
+     A                                  2 72TIME
+     A                                  4  2'Type options, press Enter.'
+     A                                      COLOR(BLU)
+     A                                  5  3'1=Rate Products'
+     A                                      COLOR(BLU)
+     A                                  7  2'USER ID.............:'
+     A                                      COLOR(BLU)
+     A                                  8  2'ORDER ID............:'
+     A                                      COLOR(BLU)
+     A                                  9  2'RESTAURANT ID.......:'
+     A                                      COLOR(BLU)
+     A                                 10  2'**********************************-
+     A                                      ***********************************-
+     A                                      *********'
+     A                                      COLOR(BLU)
+     A            DUSRNM8       10A  O  7 25
+     A            DODRID8       10A  O  8 25
+     A            DRESID8       10A  O  9 25
+     A          R RTPRDTCNF
+     A*%%TS  SD  20221210  155318  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      CA12(12 'Cancel')
+     A                                      WINDOW(7 17 8 34)
+     A                                      WDWBORDER((*COLOR BLU) (*CHAR '****-
+     A                                      ****'))
+     A                                      RMVWDW
+     A                                  4  4'Product Rating Is Successful'
+     A                                  1  9'Rating Confirmation'
+     A                                      COLOR(BLU)
+     A                                  6  2'F12=Previous'
+     A                                      COLOR(BLU)
+     A                                  3  9'Congratulations!!!'
+     A                                      COLOR(WHT)
+     A          R VWRTPRDSFL                SFL
+     A*%%TS  SD  20221211  170220  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      TEXT('y')
+     A            VWRTOPT2       1S 0I  8  3VALUES(5 0)
+     A            VWRTPRDID2    10A  O  8 10
+     A            VWRTPRDNM2    30A  O  8 24
+     A            VWRTPRDRT2     3Y 1O  8 63EDTWRD('  . ')
+     A          R VWRTPRDCTL                SFLCTL(VWRTPRDSFL)
+     A*%%TS  SD  20221211  170220  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      SFLSIZ(1000)
+     A                                      SFLPAG(0008)
+     A                                      CA05(05 'REFRESH')
+     A                                      CA12(12 'CANCEL')
+     A                                      OVERLAY
+     A  85                                  SFLDSP
+     A  86                                  SFLDSPCTL
+     A N85                                  SFLCLR
+     A  85                                  SFLEND(*MORE)
+     A                                  1  2'Welcome'
+     A                                  1 36'QUIKBITES'
+     A                                      COLOR(BLU)
+     A                                  2 28'Your Own Food Delivery App'
+     A                                      COLOR(WHT)
+     A                                  3 31'View Product Ratings'
+     A                                  4  3'Type options, press Enter'
+     A                                      COLOR(BLU)
+     A                                  5 50'Position to...:'
+     A                                      COLOR(BLU)
+     A                                  5  4'5=View Details'
+     A                                      COLOR(BLU)
+     A            VWRTPOS2      10A  I  5 66CHECK(LC)
+     A                                  1 72DATE
+     A                                      EDTCDE(Y)
+     A                                  2 72TIME
+     A                                  7  3'Opt'
+     A                                      COLOR(WHT)
+     A                                  7 10'Product ID'
+     A                                      COLOR(WHT)
+     A                                  7 24'Product Name'
+     A                                      COLOR(WHT)
+     A                                  7 63'Ratings'
+     A                                      COLOR(WHT)
+     A            DUSRNM        10A  O  1 11
+     A          R VWPDTLSFL                 SFL
+     A*%%TS  SD  20221211  170220  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      TEXT('y')
+     A                                 10  2'*'
+     A                                      COLOR(BLU)
+     A                                 11  2'*'
+     A                                      COLOR(BLU)
+     A                                 12  2'*'
+     A                                      COLOR(BLU)
+     A                                 10  5'USER ID.......:'
+     A                                      COLOR(WHT)
+     A                                 11  5'RATING........:'
+     A                                      COLOR(WHT)
+     A                                 12  5'REVIEW........:'
+     A                                      COLOR(WHT)
+     A            RTUSRID7      10A  O 10 22
+     A            RTRTG7         2S 0O 11 22
+     A            RTRVW7        50A  O 12 22
+     A                                 10 80'*'
+     A                                      COLOR(BLU)
+     A                                 11 80'*'
+     A                                      COLOR(BLU)
+     A                                 12 80'*'
+     A                                      COLOR(BLU)
+     A                                 13  2'**********************************-
+     A                                      ***********************************-
+     A                                      **********'
+     A                                      COLOR(BLU)
+     A          R VWPDTLCTL                 SFLCTL(VWPDTLSFL)
+     A*%%TS  SD  20221211  164943  PUSHPENDER  REL-V7R4M0  5770-WDS
+     A                                      CA12(12 'CAncel')
+     A                                      OVERLAY
+     A  87                                  SFLDSP
+     A  88                                  SFLDSPCTL
+     A N87                                  SFLCLR
+     A  87                                  SFLEND(*MORE)
+     A                                      SFLSIZ(1000)
+     A                                      SFLPAG(0003)
+     A                                  1 36'QUIKBITES'
+     A                                      COLOR(PNK)
+     A                                      DSPATR(UL)
+     A                                  1  3'Welcome'
+     A            DUSRNAME      10A  O  1 12
+     A                                  1 72DATE
+     A                                      EDTCDE(Y)
+     A                                  2 72TIME
+     A                                  2 28'Your Own Food Delivery App'
+     A                                      COLOR(WHT)
+     A                                  3 30'View Products Ratings'
+     A                                  4  2'**********************************-
+     A                                      ***********************************-
+     A                                      **********'
+     A                                      COLOR(BLU)
+     A                                  9  2'**********************************-
+     A                                      ***********************************-
+     A                                      **********'
+     A                                      COLOR(BLU)
+     A                                  5  2'*'
+     A                                      COLOR(BLU)
+     A                                  6  2'*'
+     A                                      COLOR(BLU)
+     A                                  7  2'*'
+     A                                      COLOR(BLU)
+     A                                  5 80'*'
+     A                                      COLOR(BLU)
+     A                                  6 80'*'
+     A                                      COLOR(BLU)
+     A                                  7 80'*'
+     A                                      COLOR(BLU)
+     A                                  8  2'*'
+     A                                      COLOR(BLU)
+     A                                  8 80'*'
+     A                                      COLOR(BLU)
+     A                                  6  5'PRODUCT ID......:'
+     A                                      COLOR(BLU)
+     A                                  7  5'PRODUCT NAME....:'
+     A                                      COLOR(BLU)
+     A            VPID7         10A  O  6 24
+     A            VPNM7         30A  O  7 24
+     A                                  8  5'AVG RATINGS.....:'
+     A                                      COLOR(BLU)
+     A            VPAVGRT7       3Y 1O  8 24EDTWRD('  . ')

@@ -1,0 +1,11 @@
+                R QBRESDTLR
+                  RSID          10A         COLHDG('RESTAURANT ID')
+                  RSNAME        30A         COLHDG('RESTAURANT NAME')
+                  RSMOBNUM      10S         COLHDG('RESTAURANT CONTACT ')
+                  RSEMAIL       35A         COLHDG('RESTAURANT EMAIL')
+                  RSADDR        50A         COLHDG('RESTAURANT ADDRESS')
+                  RSLMRK        50A         COLHDG('RESTAURANT LANDMARK')
+                  RSPIN          6S         COLHDG('RESTAURANT PINCODE')
+                  RSCTY         30A         COLHDG('RESTAURANT CITY')
+                  RSSTS         30A         COLHDG('RESTAURANT STATE')
+                  RSCNTRY        5A         COLHDG('RESTAURANT COUNTRY')

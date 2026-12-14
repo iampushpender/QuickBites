@@ -1,0 +1,13 @@
+                R QBCMPPFR
+                  CPID          10A         COLHDG('COMPLAINT ID')
+                  CPUSRID       10A         COLHDG('USER ID')
+                  CPORDERID     10A         COLHDG('ORDER ID')
+                  CPRESID       10A         COLHDG('RESTUARANT ID')
+                  CPDATE         8S 0       COLHDG('COMPLAINT DATE')
+                  CPTITLE       50A         COLHDG('TITLE')
+                  CPDESC       240A         COLHDG('DESCRIPTION')
+                  CPSTATUS      10A         COLHDG('STATUS')
+                K CPID
+                K CPUSRID
+                K CPRESID
+                K CPSTATUS

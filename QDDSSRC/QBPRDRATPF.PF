@@ -1,0 +1,11 @@
+                R QBRATER
+                  RPDPDID       10A         COLHDG('PRODUCT ID')
+                  RPDRSID       10A         COLHDG('RESTAURANT')
+                  RPDUSRID      10A         COLHDG('USER NAME')
+                  RPDODRID      10A         COLHDG('ORDER ID')
+                  RPDRATING      2S 0       COLHDG('RATINGS')
+                  RPDREVIEW     50A         COLHDG('REVIEWS')
+                K RPDPDID
+                K RPDRSID
+                K RPDUSRID
+                K RPDODRID
